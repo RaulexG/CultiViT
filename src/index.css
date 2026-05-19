@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+/* ── Variables de marca CultiViT ───────────────────────────── */
+:root {
+  --cv-verde-profundo:  #04342C;
+  --cv-verde-base:      #085041;
+  --cv-verde-principal: #1D9E75;
+  --cv-verde-acento:    #5DCAA5;
+  --cv-verde-claro:     #9FE1CB;
+  --cv-fondo-suave:     #E1F5EE;
+}
+
+/* ── Reset y base ──────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--cv-fondo-suave);
+  color: var(--cv-verde-profundo);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Inputs y selects ──────────────────────────────────────── */
+input, textarea, select {
+  font-family: inherit;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: 2px solid var(--cv-verde-principal);
+  outline-offset: 1px;
+  border-color: var(--cv-verde-principal) !important;
+}
+
+select option {
+  color: var(--cv-verde-profundo);
+}
+
+/* ── Scrollbar personalizado ───────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--cv-fondo-suave);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--cv-verde-claro);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cv-verde-acento);
+}
+
+/* ── Animaciones globales ──────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+.fade-in {
+  animation: fadeIn 0.4s ease forwards;
+}
+
+.slide-up {
+  animation: slideUp 0.5s ease forwards;
+}
+
+/* ── Botones base ──────────────────────────────────────────── */
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+/* ── Imágenes ──────────────────────────────────────────────── */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ── Utilidades de marca ───────────────────────────────────── */
+.text-brand-dark    { color: var(--cv-verde-profundo); }
+.text-brand-base    { color: var(--cv-verde-base); }
+.text-brand         { color: var(--cv-verde-principal); }
+.text-brand-light   { color: var(--cv-verde-acento); }
+.bg-brand           { background-color: var(--cv-verde-principal); }
+.bg-brand-soft      { background-color: var(--cv-fondo-suave); }
+.border-brand       { border-color: var(--cv-verde-claro); }
